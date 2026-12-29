@@ -160,18 +160,43 @@
   .tap { margin-top: 18px; font-size: 1.35rem; text-align: center; }
 
   /* ---------- Invite ---------- */
-  .invite { padding: 44px 30px 32px; text-align: center; }
+  .invite { padding: 34px 38px 38px; text-align: center; }
+  .invite::before {
+    content: ""; position: absolute; inset: 9px;
+    border: 3px double rgba(0,0,0,.4);
+    pointer-events: none;
+  }
   .tape {
     position: absolute; top: -11px; left: 50%;
     width: 100px; height: 26px;
     background: rgba(205,190,150,.55);
     transform: translateX(-50%) rotate(-3deg);
   }
+  .doodle {
+    fill: none; stroke: var(--ink); stroke-width: 2.5;
+    stroke-linecap: round; stroke-linejoin: round;
+    overflow: visible;
+  }
+  .cheers { display: block; width: 120px; margin: 0 auto 6px; }
+  .clink-left { animation: clink-left 3s ease-in-out infinite; }
+  .clink-right { animation: clink-right 3s ease-in-out infinite; }
+  .sparks { animation: sparks 3s linear infinite; }
+  @keyframes clink-left { 0%, 60%, 85%, 100% { transform: translateX(0); } 74% { transform: translateX(-7px); } }
+  @keyframes clink-right { 0%, 60%, 85%, 100% { transform: translateX(0); } 74% { transform: translateX(7px); } }
+  @keyframes sparks { 0%, 40%, 85%, 100% { opacity: 1; } 55%, 80% { opacity: 0; } }
+  .disco {
+    position: absolute; top: 12px; right: 22px; width: 46px;
+    transform-origin: top center;
+    animation: swing 3s ease-in-out infinite alternate;
+  }
+  @keyframes swing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
   .small { font-size: 1.25rem; }
   h1 { font-size: min(10vw, 2.8rem); line-height: 1.4; margin: 10px 0 22px; }
   .details { font-size: 1.3rem; line-height: 2; padding: 16px 0; border-top: 1px solid rgba(0,0,0,.25); border-bottom: 1px solid rgba(0,0,0,.25); }
-  .extra { margin: 18px 0 30px; }
-  h3 { font-size: 2rem; margin-bottom: 18px; }
+  .extra { margin: 18px 0 26px; }
+  h3 { display: flex; justify-content: center; align-items: center; gap: 18px; font-size: 2rem; margin-bottom: 18px; }
+  .bottle { width: 30px; stroke-width: 4; transform: rotate(-12deg); }
+  .toast { width: 40px; stroke-width: 4; transform: rotate(12deg); }
   form { text-align: left; }
   label, legend { display: block; margin-bottom: 18px; }
   input[type=text], input[type=email], textarea {
@@ -181,8 +206,9 @@
   }
   input:focus, textarea:focus { outline: 0; border-bottom-color: var(--ink); border-bottom-width: 2px; }
   fieldset { border: 0; }
-  fieldset label { display: inline-block; margin-right: 22px; }
-  input[type=radio] { accent-color: var(--ink); }
+  legend { margin-bottom: 8px; }
+  fieldset label { display: flex; align-items: baseline; gap: 10px; margin-bottom: 12px; }
+  input[type=radio] { accent-color: var(--ink); flex: none; }
   .send {
     display: block; margin: 8px auto 0; padding: 10px 36px; cursor: pointer;
     font-size: 1.3rem; background: none; border: 1px solid var(--ink);
@@ -193,7 +219,7 @@
   .back { margin-top: 28px; background: none; border: 0; cursor: pointer; font-size: 1.3rem; }
 
   @media (prefers-reduced-motion: reduce) {
-    * { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+    * { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition: none !important; }
   }
 </style>
 </head>
@@ -230,8 +256,20 @@
 
 <!-- 3. Invite + RSVP -->
 <section class="screen" id="party-screen" hidden>
-  <div class="paper invite">
+  <div class="paper invite" id="invite">
     <div class="tape"></div>
+
+    <!-- Clinking glasses -->
+    <svg class="doodle cheers" viewBox="0 0 120 86" aria-hidden="true">
+      <g class="clink-left">
+        <path transform="translate(27 16) rotate(16 0 66)" d="M-16 0H16C17 26 9 36 0 36S-17 26-16 0ZM-15 14Q0 20 15 14M0 36V66M-13 66H13"/>
+      </g>
+      <g class="clink-right">
+        <path transform="translate(93 16) rotate(-16 0 66)" d="M-16 0H16C17 26 9 36 0 36S-17 26-16 0ZM-15 14Q0 20 15 14M0 36V66M-13 66H13"/>
+      </g>
+      <path class="sparks" d="M60 14V2M50 16L43 7M70 16L77 7"/>
+    </svg>
+
     <p class="small">You're invited to</p>
     <h1>Zara's Birthday</h1>
 
@@ -243,7 +281,15 @@
     </div>
     <p class="extra">Smart dress code with some money behind the bar for those who turn up on time.</p>
 
-    <h3>RSVP</h3>
+    <h3>
+      <svg class="doodle bottle" viewBox="0 0 60 100" aria-hidden="true">
+        <path d="M24 6H36V30C36 37 46 41 46 54V94H14V54C14 41 24 37 24 30ZM24 16H36M14 62H46M14 80H46"/>
+      </svg>
+      RSVP
+      <svg class="doodle toast" viewBox="0 0 100 100" aria-hidden="true">
+        <path d="M28 10H72C73 42 64 55 50 55S27 42 28 10ZM29 29Q50 36 71 29M50 55V89M32 90H68"/>
+      </svg>
+    </h3>
 
     <!-- REPLACE YOUR_FORM_ID WITH YOUR FORMSPREE ID -->
     <form id="rsvp" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
@@ -332,6 +378,19 @@
     }
     calendar.appendChild(cell);
   }
+
+  // Stars and glasses down the sides of the invite: [shape, side, top %, tilt]
+  [
+    ["star", "left", 3, -12],   ["glass", "left", 12, -14], ["star", "left", 22, 10],
+    ["glass", "right", 19, 12], ["star", "right", 29, -8],  ["glass", "left", 37, 10],
+    ["star", "right", 44, 18],  ["star", "left", 53, -15],  ["glass", "right", 60, -12],
+    ["glass", "left", 69, -10], ["star", "right", 76, 8],   ["star", "left", 85, 14],
+    ["glass", "right", 92, 14]
+  ].forEach(([shape, side, top, tilt]) => {
+    document.getElementById("invite").insertAdjacentHTML("beforeend",
+      `<svg class="icon" viewBox="0 0 100 100" aria-hidden="true"
+        style="${side}:16px;top:${top}%;transform:rotate(${tilt}deg)"><path d="${shapes[shape]}"/></svg>`);
+  });
 
   document.getElementById("back").addEventListener("click", () => show("calendar-screen"));
 
