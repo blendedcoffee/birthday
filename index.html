@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>See You In February?</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [hidden] { display: none !important; }
+  body {
+    min-height: 100vh;
+    font-family: Lora, Georgia, serif;
+    color: #3b2f2a;
+    background: radial-gradient(circle at 50% 30%, #8d6e63, #4e3b35);
+    overflow-x: hidden;
+  }
+  .screen {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    animation: rise .7s ease both;
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+
+  /* ---------- Envelope ---------- */
+  .envelope {
+    position: relative;
+    display: block;
+    width: min(92vw, 460px);
+    aspect-ratio: 3 / 2;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    perspective: 1000px;
+    transition: transform .25s;
+  }
+  .envelope:hover { transform: translateY(-4px); }
+  .envelope span { display: block; position: absolute; }
+  .inside { inset: 0; background: #c9b391; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .letter {
+    left: 6%; right: 6%; top: 8%; bottom: 8%;
+    background: #fffaf0;
+    z-index: 2;
+    transition: transform .8s ease .7s;
+  }
+  .pocket { inset: 0; z-index: 3; }
+  .pocket::before, .pocket::after { content: ""; position: absolute; inset: 0; }
+  .pocket::before {
+    background: linear-gradient(90deg, #ead9b8, #f3e6ca 50%, #e6d3af);
+    clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+  }
+  .pocket::after {
+    background: linear-gradient(#f6ebd3, #ecdcbc);
+    clip-path: polygon(0 100%, 50% 52%, 100% 100%);
+  }
+  .flap {
+    left: 0; right: 0; top: 0; height: 58%;
+    z-index: 4;
+    transform-origin: top;
+    filter: drop-shadow(0 3px 3px rgba(0,0,0,.25));
+    transition: transform .7s ease, z-index 0s .35s;
+  }
+  .flap::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(#e4d0aa, #f1e2c4);
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+  }
+  .writing {
+    left: 0; right: 0; bottom: 7%;
+    z-index: 5;
+    font-family: "Great Vibes", cursive;
+    font-size: min(8.5vw, 2.7rem);
+    color: #2c2a4a;
+    white-space: nowrap;
+    transform: rotate(-7deg);
+    transition: opacity .4s;
+  }
+  .envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+  .envelope.open .letter { transform: translateY(-55%); }
+  .hint { margin-top: 28px; color: #f6ebd3; font-style: italic; opacity: .85; }
+
+  /* ---------- Paper ---------- */
+  .paper {
+    width: min(94vw, 460px);
+    background: #fffaf0;
+    border-radius: 4px;
+    box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 4px 0 #e8dcc4, 0 8px 0 #d9ccb2;
+    padding: 24px 18px 28px;
+    text-align: center;
+  }
+  h1, h2 { font-family: "Great Vibes", cursive; font-weight: 400; }
+  h1 { font-size: 2.6rem; line-height: 1.2; }
+  h2 { font-size: 3rem; color: #a83232; }
+  .year { letter-spacing: .35em; font-size: .85rem; margin-bottom: 18px; }
+
+  /* ---------- Calendar ---------- */
+  .grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+  .dow {
+    font-size: .7rem; text-transform: uppercase; font-weight: 600;
+    padding-bottom: 8px; border-bottom: 2px solid #a83232;
+  }
+  .day {
+    position: relative;
+    aspect-ratio: 1;
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: 1px solid #e6dac0;
+    font: inherit; color: inherit;
+  }
+  button.day {
+    background: none; border-width: 0 0 1px; cursor: pointer;
+    font-weight: 600; font-size: 1.2rem; color: #a83232;
+  }
+  .day svg { position: absolute; inset: -8%; width: 116%; height: 116%; }
+  .day path {
+    fill: none; stroke: #c0392b; stroke-width: 4; stroke-linecap: round;
+    stroke-dasharray: 400; stroke-dashoffset: 400;
+    animation: draw 1s ease .6s forwards;
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  button.day:hover { background: #fbeadf; }
+  .note { margin-top: 18px; font-style: italic; font-size: .9rem; }
+
+  /* ---------- Details + RSVP ---------- */
+  .details { margin: 18px 0; line-height: 1.9; }
+  hr { border: 0; border-top: 1px dashed #b9a47f; margin: 20px 0; }
+  form { text-align: left; }
+  label { display: block; margin-bottom: 14px; font-size: .9rem; }
+  input[type=text], input[type=email], textarea {
+    width: 100%; margin-top: 4px; padding: 10px;
+    font: inherit; font-size: 1rem;
+    border: 1px solid #cbb994; border-radius: 4px; background: #fff;
+  }
+  fieldset { border: 0; margin-bottom: 14px; font-size: .9rem; }
+  fieldset label { display: inline-block; margin: 6px 18px 0 0; }
+  .send {
+    width: 100%; padding: 12px; cursor: pointer;
+    font: inherit; font-weight: 600; color: #fff;
+    background: #a83232; border: 0; border-radius: 4px;
+  }
+  .send:disabled { opacity: .6; }
+  #status { margin-top: 12px; text-align: center; }
+  .back {
+    margin-top: 28px; background: none; border: 0; cursor: pointer;
+    font: inherit; color: #f6ebd3; text-decoration: underline;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: .01s !important; animation-delay: 0s !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 1. Envelope -->
+<section class="screen" id="envelope-screen">
+  <button class="envelope" id="envelope" aria-label="Open the envelope: See You In February?">
+    <span class="inside"></span>
+    <span class="letter"></span>
+    <span class="pocket"></span>
+    <span class="flap"></span>
+    <span class="writing">See You In February?</span>
+  </button>
+  <p class="hint">tap to open</p>
+</section>
+
+<!-- 2. Calendar -->
+<section class="screen" id="calendar-screen" hidden>
+  <div class="paper">
+    <h2>February</h2>
+    <p class="year">2027</p>
+    <div class="grid" id="calendar">
+      <div class="dow">Mon</div><div class="dow">Tue</div><div class="dow">Wed</div>
+      <div class="dow">Thu</div><div class="dow">Fri</div><div class="dow">Sat</div>
+      <div class="dow">Sun</div>
+    </div>
+    <p class="note">Tap the circled date</p>
+  </div>
+</section>
+
+<!-- 3. Info + RSVP -->
+<section class="screen" id="party-screen" hidden>
+  <div class="paper">
+    <h1>[Your Name]'s Birthday</h1>
+
+    <!-- EDIT YOUR PARTY DETAILS HERE -->
+    <div class="details">
+      <p><strong>Date:</strong> Tuesday, 9 February 2027</p>
+      <p><strong>Time:</strong> [Time]</p>
+      <p><strong>Place:</strong> [Place]</p>
+      <p><em>[Dress code, gifts, or a little message]</em></p>
+    </div>
+
+    <hr>
+    <h2>RSVP</h2>
+
+    <!-- REPLACE YOUR_FORM_ID WITH YOUR FORMSPREE ID -->
+    <form id="rsvp" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <label>Name
+        <input type="text" name="name" required autocomplete="name">
+      </label>
+      <label>Email
+        <input type="email" name="email" required autocomplete="email">
+      </label>
+      <fieldset>
+        <legend>Will you be there?</legend>
+        <label><input type="radio" name="attending" value="Yes" required> Yes!</label>
+        <label><input type="radio" name="attending" value="No"> Sadly, no</label>
+      </fieldset>
+      <label>Message (dietary needs, plus-ones...)
+        <textarea name="message" rows="3"></textarea>
+      </label>
+      <button class="send" type="submit">Send RSVP</button>
+      <p id="status" role="status"></p>
+    </form>
+  </div>
+  <button class="back" id="back">&larr; back to calendar</button>
+</section>
+
+<script>
+  const screens = ["envelope-screen", "calendar-screen", "party-screen"];
+  function show(id) {
+    screens.forEach(s => document.getElementById(s).hidden = s !== id);
+    window.scrollTo(0, 0);
+  }
+
+  // Envelope opening
+  const envelope = document.getElementById("envelope");
+  envelope.addEventListener("click", () => {
+    if (envelope.classList.contains("open")) return;
+    envelope.classList.add("open");
+    envelope.querySelector(".writing").style.opacity = 0;
+    setTimeout(() => show("calendar-screen"), 1700);
+  });
+
+  // Build February 2027 (1st is a Monday)
+  const calendar = document.getElementById("calendar");
+  for (let d = 1; d <= 28; d++) {
+    const cell = document.createElement(d === 9 ? "button" : "div");
+    cell.className = "day";
+    cell.textContent = d;
+    if (d === 9) {
+      cell.setAttribute("aria-label", "9 February: party details and RSVP");
+      cell.insertAdjacentHTML("beforeend",
+        '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M62 10C30 2 7 25 9 52s25 41 50 38 34-24 31-46S68 8 42 14"/></svg>');
+      cell.addEventListener("click", () => show("party-screen"));
+    }
+    calendar.appendChild(cell);
+  }
+
+  document.getElementById("back").addEventListener("click", () => show("calendar-screen"));
+
+  // Send RSVP without leaving the page
+  const form = document.getElementById("rsvp");
+  const status = document.getElementById("status");
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const button = form.querySelector(".send");
+    button.disabled = true;
+    status.textContent = "Sending...";
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      });
+      if (!res.ok) throw new Error();
+      form.reset();
+      status.textContent = "Thank you! Your RSVP is in.";
+    } catch {
+      status.textContent = "Something went wrong. Please try again.";
+    }
+    button.disabled = false;
+  });
+</script>
+</body>
+</html>
