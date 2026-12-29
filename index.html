@@ -238,10 +238,10 @@
     <!-- EDIT YOUR PARTY DETAILS HERE -->
     <div class="details">
       <p>Friday, 5 February 2027</p>
-      <p>[Time]</p>
-      <p>[Place]</p>
+      <p>From 6pm onwards</p>
+      <p>Blinds Wine Bar, Hackney Road</p>
     </div>
-    <p class="extra">[Dress code, gifts, or a little message]</p>
+    <p class="extra">Smart dress code with some money behind the bar for those who turn up on time.</p>
 
     <h3>RSVP</h3>
 
@@ -255,8 +255,8 @@
       </label>
       <fieldset>
         <legend>Will you be there?</legend>
-        <label><input type="radio" name="attending" value="Yes" required> Yes</label>
-        <label><input type="radio" name="attending" value="No"> Sadly, no</label>
+        <label><input type="radio" name="attending" value="Yes" required> Yes I am so free and would love to celebrate!</label>
+        <label><input type="radio" name="attending" value="No"> Uhh no but I have a great excuse that I will detail below.</label>
       </fieldset>
       <label>Message
         <textarea name="message" rows="2"></textarea>
@@ -351,7 +351,7 @@
       });
       if (!res.ok) throw new Error();
       form.reset();
-      status.textContent = "Thank you! Your RSVP is in.";
+      status.textContent = "Thank you! I have your RSVP.";
     } catch {
       status.textContent = "Something went wrong. Please try again.";
     }
